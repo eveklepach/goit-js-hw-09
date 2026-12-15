@@ -1,36 +1,43 @@
 const form = document.querySelector('.feedback-form');
-const formState = {
+
+const formData = {
   email: '',
   message: '',
 };
+
 form.addEventListener('input', event => {
   const { name, value } = event.target;
 
-  formState[name] = value.trim();
+  formData[name] = value.trim();
 
-  localStorage.setItem('feedback-form-state', JSON.stringify(formState));
+  localStorage.setItem('feedback-form-state', JSON.stringify(formData));
 });
 
 const savedData = localStorage.getItem('feedback-form-state');
+
 if (savedData) {
   const parsedData = JSON.parse(savedData);
-  formState.email = parsedData.email;
-  formState.message = parsedData.message;
 
-  form.elements.email.value = formState.email;
-  form.elements.message.value = formState.message;
+  formData.email = parsedData.email;
+  formData.message = parsedData.message;
+
+  form.elements.email.value = formData.email;
+  form.elements.message.value = formData.message;
 }
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  if (!formState.email || !formState.message) {
+
+  if (!formData.email || !formData.message) {
     alert('Please fill in all fields.');
     return;
   }
-  console.log(formState);
+
+  console.log(formData);
+
   localStorage.removeItem('feedback-form-state');
   form.reset();
 
-  formState.email = '';
-  formState.message = '';
+  formData.email = '';
+  formData.message = '';
 });

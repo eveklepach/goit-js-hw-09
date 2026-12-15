@@ -71,7 +71,11 @@ const galleryMarkup = images
   .map(
     image => `
     <li class="gallery-item">
-      <a class="gallery-link" href="${image.original}">
+      <a
+        class="gallery-link"
+        href="${image.original}"
+        data-description="${image.description}"
+      >
         <img
           class="gallery-image"
           src="${image.preview}"
